@@ -1,0 +1,1909 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR INVESTMENT | Mutual Funds, Mainboard IPOs & Wealth Management</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#111e3f',
+                            900: '#0b1530',
+                            950: '#060d1f'
+                        },
+                        emerald: {
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857'
+                        },
+                        gold: {
+                            500: '#d4af37',
+                            600: '#b8962e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Executive Ambient Radial Mesh Surface */
+        .executive-mesh {
+            background-color: #060d1f;
+            background-image:
+                radial-gradient(at 12% 18%, rgba(16, 185, 129, 0.14) 0px, transparent 48%),
+                radial-gradient(at 88% 12%, rgba(212, 175, 55, 0.12) 0px, transparent 45%),
+                radial-gradient(at 72% 85%, rgba(30, 58, 138, 0.24) 0px, transparent 52%);
+        }
+
+        /* Executive Card Elevation & Micro-Interaction */
+        .exec-card {
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 10px 28px -12px rgba(6, 13, 31, 0.08), 0 2px 6px -1px rgba(6, 13, 31, 0.04);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+        }
+        .exec-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 38px -14px rgba(6, 13, 31, 0.14), 0 6px 12px -4px rgba(16, 185, 129, 0.08);
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+
+        /* Custom Range Slider Styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #E2E8F0;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #059669;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(6, 13, 31, 0.28);
+            margin-top: -7px;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.14);
+            background: #10b981;
+        }
+        input[type="range"]::-moz-range-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #E2E8F0;
+        }
+        input[type="range"]::-moz-range-thumb {
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #059669;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(6, 13, 31, 0.28);
+        }
+
+        /* Infinite Scrolling Live Stock Market Ticker */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 42s linear infinite;
+        }
+        .ticker-track.paused {
+            animation-play-state: paused !important;
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Subtle Price Flash Animations on Live Tick */
+        @keyframes flashUp {
+            0% { background-color: rgba(16, 185, 129, 0.25); }
+            100% { background-color: transparent; }
+        }
+        @keyframes flashDown {
+            0% { background-color: rgba(244, 63, 94, 0.25); }
+            100% { background-color: transparent; }
+        }
+        .tick-up {
+            animation: flashUp 0.75s ease-out;
+        }
+        .tick-down {
+            animation: flashDown 0.75s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- Top Multi-Exchange Live Scrolling Ticker Bar -->
+    <div class="bg-navy-950 text-white border-b border-slate-800/90 overflow-hidden select-none">
+        <div class="flex items-center">
+            <!-- Fixed Live Market Status Badge -->
+            <div class="shrink-0 z-10 bg-navy-900 border-r border-slate-700/80 px-3 sm:px-4 py-2 flex items-center gap-2 shadow-md">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span id="top-live-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span id="top-live-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span class="font-heading font-bold text-[11px] sm:text-xs tracking-wider uppercase text-emerald-400">Live Markets</span>
+            </div>
+
+            <!-- Infinite Marquee Track -->
+            <div class="overflow-hidden flex-1 py-2">
+                <div id="live-ticker-track" class="ticker-track items-center gap-6 px-4 text-xs font-medium">
+                    <!-- Populated dynamically via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Quick Ticker Pause/Resume Trigger -->
+            <button type="button" onclick="toggleLiveFeed()" title="Pause or Resume Live Ticker"
+                    class="shrink-0 z-10 bg-navy-900/95 hover:bg-navy-800 border-l border-slate-800 px-3 py-2 text-[11px] font-semibold text-slate-300 hover:text-white transition hidden sm:inline-flex items-center gap-1.5">
+                <i id="ticker-bar-icon" class="fa-solid fa-pause text-gold-500 text-[10px]"></i>
+                <span id="ticker-bar-text">Live</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Top Regulatory & Contact Strip -->
+    <div class="bg-navy-900 text-slate-300 text-xs py-1.5 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-3 sm:gap-4">
+                <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+                    <i class="fa-solid fa-shield-halved"></i> AMFI-Registered Distributor • NISM Certified
+                </span>
+                <span class="hidden md:inline text-slate-700">|</span>
+                <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300">
+                    <i class="fa-solid fa-location-dot text-gold-500"></i> Anand, Gujarat • Pan-India Digital
+                </span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <a href="tel:+918200570102" class="hover:text-emerald-400 transition flex items-center gap-1.5 font-mono text-[11px] sm:text-xs">
+                    <i class="fa-solid fa-phone text-emerald-400"></i> +91 8200570102
+                </a>
+                <span class="text-slate-700">|</span>
+                <a href="mailto:archaudhary093@gmail.com" class="hover:text-gold-500 transition flex items-center gap-1.5 text-[11px] sm:text-xs">
+                    <i class="fa-solid fa-envelope text-gold-500"></i> archaudhary093@gmail.com
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Glassmorphic Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Emblem & Wordmark -->
+                <a href="#exchanges" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 border border-gold-500/35 flex items-center justify-center text-white shadow-md group-hover:border-emerald-400/60 transition">
+                        <span class="font-heading font-extrabold text-lg tracking-tight text-emerald-400">AR</span>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-xl tracking-tight text-navy-950 block leading-none">
+                            AR <span class="text-emerald-600">INVESTMENT</span>
+                        </span>
+                        <span class="text-[10px] font-semibold text-slate-500 tracking-wider uppercase block mt-1">
+                            Mutual Funds • Mainboard IPOs • Wealth
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden xl:flex items-center gap-6">
+                    <a href="#exchanges" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition">Exchanges</a>
+                    <a href="#ipo-watch" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition inline-flex items-center gap-1.5">
+                        Mainboard IPOs
+                        <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold bg-emerald-100 text-emerald-700 rounded-md">2 OPEN</span>
+                    </a>
+                    <a href="#sip-calculator" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition">SIP Calculator</a>
+                    <a href="#services" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition">Services</a>
+                    <a href="#market-info" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition">Knowledge Hub</a>
+                    <a href="#contact" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition">Contact</a>
+                </nav>
+
+                <!-- Quick Contact Triggers & Book Advisory CTA -->
+                <div class="flex items-center gap-2.5">
+                    <a href="tel:+918200570102" title="Call +91 8200570102"
+                       class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-navy-900 hover:text-emerald-700 transition">
+                        <i class="fa-solid fa-phone text-sm"></i>
+                    </a>
+                    <a href="mailto:archaudhary093@gmail.com" title="Email archaudhary093@gmail.com"
+                       class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 text-navy-900 hover:text-amber-700 transition">
+                        <i class="fa-solid fa-envelope text-sm"></i>
+                    </a>
+                    <a href="#contact" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 sm:px-5 py-2.5 rounded-xl shadow-sm hover:shadow-md transition">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Book Advisory</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="xl:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 shadow-xl">
+            <a href="#exchanges" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Live Stock Exchanges</a>
+            <a href="#ipo-watch" class="mobile-link flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">
+                <span>Mainboard IPO Watch</span>
+                <span class="px-2 py-0.5 text-[10px] font-mono font-bold bg-emerald-100 text-emerald-700 rounded-full">2 OPEN</span>
+            </a>
+            <a href="#sip-calculator" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">SIP & Wealth Calculator</a>
+            <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Advisory Services</a>
+            <a href="#market-info" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Knowledge Hub</a>
+            <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-emerald-600">Contact & Consultation</a>
+            <div class="pt-2 grid grid-cols-2 gap-2">
+                <a href="tel:+918200570102" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-slate-100 text-navy-900 font-mono font-semibold text-xs">
+                    <i class="fa-solid fa-phone text-emerald-600"></i> +91 8200570102
+                </a>
+                <a href="#contact" class="mobile-link flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs">
+                    <i class="fa-solid fa-calendar-check"></i> Book Advisory
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner + Interactive Live Stock Exchanges Dashboard -->
+    <section id="exchanges" class="relative overflow-hidden executive-mesh text-white py-12 sm:py-20">
+        <!-- Subtle Champagne Gold & Emerald Ambient Orbs -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-28 -right-24 w-[28rem] h-[28rem] rounded-full bg-emerald-500/10 blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-20 w-[26rem] h-[26rem] rounded-full bg-gold-500/10 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Executive Value Proposition -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.07] border border-white/15 text-emerald-300 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Executive Wealth & Primary Market Desk
+                        </span>
+                        <a href="#ipo-watch" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-500 hover:bg-gold-500/25 text-xs font-bold transition">
+                            <i class="fa-solid fa-fire-flame-curved"></i> 2 Mainboard IPOs Open →
+                        </a>
+                    </div>
+
+                    <h1 class="font-heading text-3xl sm:text-5xl font-extrabold leading-[1.14] tracking-tight">
+                        Precision Wealth & <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-gold-500">Market Discipline</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        At <strong class="text-white">AR INVESTMENT</strong>, we guide investors across <strong class="text-white">Mutual Funds & SIPs</strong>, <strong class="text-white">Mainboard IPOs</strong>, and <strong class="text-white">Stock Market</strong> insights with structured asset allocation, transparent reviews, and dedicated personal support.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+                        <a href="#contact" class="inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-950/60 transition text-sm sm:text-base">
+                            <i class="fa-solid fa-calendar-check"></i> Book Advisory Session
+                        </a>
+                        <a href="#ipo-watch" class="inline-flex items-center justify-center gap-2.5 bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-semibold px-6 py-3.5 rounded-xl transition text-sm sm:text-base">
+                            <i class="fa-solid fa-bolt text-gold-500"></i> Live Mainboard IPOs
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-white/10">
+                        <div class="bg-white/[0.04] border border-white/10 rounded-xl p-3">
+                            <div class="text-emerald-400 font-heading font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-certificate"></i> AMFI-Registered
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Mutual Fund Distributor</p>
+                        </div>
+                        <div class="bg-white/[0.04] border border-white/10 rounded-xl p-3">
+                            <div class="text-gold-500 font-heading font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-award"></i> NISM Certified
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Compliance & Ethics</p>
+                        </div>
+                        <div class="bg-white/[0.04] border border-white/10 rounded-xl p-3">
+                            <div class="text-sky-400 font-heading font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-compass"></i> Goal-Based
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Portfolio Advisory</p>
+                        </div>
+                        <div class="bg-white/[0.04] border border-white/10 rounded-xl p-3">
+                            <div class="text-teal-300 font-heading font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-mobile-screen"></i> UPI & Demat
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Paperless Guidance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Live Stock Exchanges Dashboard Card -->
+                <div class="lg:col-span-6">
+                    <div class="bg-navy-900/90 backdrop-blur-xl border border-white/15 rounded-2xl p-5 sm:p-6 shadow-2xl">
+                        <!-- Dashboard Header -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-4">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span id="card-live-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    <span id="card-live-label" class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">LIVE • Multi-Exchange Feed</span>
+                                </div>
+                                <h2 class="font-heading font-bold text-lg sm:text-xl text-white mt-0.5">Live Stock Exchanges Terminal</h2>
+                            </div>
+                            <button type="button" id="toggle-feed-btn" onclick="toggleLiveFeed()"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-xs font-semibold text-slate-200 transition">
+                                <i id="toggle-feed-icon" class="fa-solid fa-pause text-gold-500"></i>
+                                <span id="toggle-feed-text">Pause Feed</span>
+                            </button>
+                        </div>
+
+                        <!-- Exchange Switcher Tabs -->
+                        <div class="grid grid-cols-4 gap-1.5 sm:gap-2 bg-navy-950/90 p-1.5 rounded-xl border border-white/10 mb-4" role="tablist">
+                            <button type="button" onclick="selectExchange('NSE')" id="ex-tab-NSE"
+                                    class="ex-tab-btn py-2 px-2 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow transition">
+                                NSE
+                            </button>
+                            <button type="button" onclick="selectExchange('BSE')" id="ex-tab-BSE"
+                                    class="ex-tab-btn py-2 px-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+                                BSE
+                            </button>
+                            <button type="button" onclick="selectExchange('MCX')" id="ex-tab-MCX"
+                                    class="ex-tab-btn py-2 px-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+                                MCX
+                            </button>
+                            <button type="button" onclick="selectExchange('GLOBAL')" id="ex-tab-GLOBAL"
+                                    class="ex-tab-btn py-2 px-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/5 transition">
+                                Global
+                            </button>
+                        </div>
+
+                        <!-- Active Exchange Indices List -->
+                        <div id="exchange-indices-container" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-0.5">
+                            <!-- Rendered dynamically by JS -->
+                        </div>
+
+                        <!-- Quick Jump Strip to Mainboard IPOs & SIP Calculator -->
+                        <div class="mt-4 pt-3.5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                            <span id="last-updated-time" class="text-[11px] font-mono text-emerald-300">
+                                Updated: Just now
+                            </span>
+                            <div class="flex items-center gap-3 text-xs font-semibold">
+                                <a href="#ipo-watch" class="text-gold-500 hover:text-amber-300 inline-flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-bolt text-[11px]"></i> Mainboard IPOs
+                                </a>
+                                <span class="text-slate-700">•</span>
+                                <a href="#sip-calculator" class="text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-calculator text-[11px]"></i> SIP Calculator
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Mainboard IPO Watch Section -->
+    <section id="ipo-watch" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/90 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-2.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+                        Primary Market Desk • As of 29 Nov 2026
+                    </div>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-950">
+                        Live Mainboard IPO Watch
+                    </h2>
+                    <p class="text-slate-600 mt-2.5 text-sm sm:text-base">
+                        Monitor live NSE & BSE Mainboard IPOs with price bands, issue sizes, minimum retail investment, live subscription multipliers, indicative GMP cues, and allotment/listing timelines.
+                    </p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm self-start lg:self-end" role="tablist">
+                    <button type="button" onclick="filterIPOs('all')" id="ipo-filter-all"
+                            class="ipo-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-950 text-white shadow transition">
+                        All Mainboard IPOs (8)
+                    </button>
+                    <button type="button" onclick="filterIPOs('open')" id="ipo-filter-open"
+                            class="ipo-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition inline-flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Open Now (2)
+                    </button>
+                    <button type="button" onclick="filterIPOs('upcoming')" id="ipo-filter-upcoming"
+                            class="ipo-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+                        Upcoming (4)
+                    </button>
+                    <button type="button" onclick="filterIPOs('listed')" id="ipo-filter-listed"
+                            class="ipo-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+                        Recently Listed (2)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mainboard IPO Cards Grid -->
+            <div id="ipo-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+
+            <!-- How to Apply via UPI Mandate & ASBA Quick Guide -->
+            <div class="mt-12 executive-mesh rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-slate-800">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/10">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-500 text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-mobile-retro"></i> Retail ASBA & UPI Mandate Guide
+                        </span>
+                        <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-white mt-2">
+                            How to Apply for Mainboard IPOs Seamlessly via UPI
+                        </h3>
+                    </div>
+                    <button type="button" onclick="openIpoModal('Mainboard IPO & UPI Mandate Desk')"
+                            class="shrink-0 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3 rounded-xl text-xs sm:text-sm shadow transition">
+                        <i class="fa-solid fa-headset"></i> Apply / Get Guidance
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-6">
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center mb-3">01</div>
+                        <h4 class="font-heading font-bold text-sm text-white">Place Bid at Cut-Off</h4>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                            Select the Mainboard IPO under Retail category (up to ₹2,00,000) and choose <strong>Cut-Off Price</strong> for standard retail bidding.
+                        </p>
+                    </div>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4">
+                        <div class="w-8 h-8 rounded-lg bg-gold-500/20 text-gold-500 font-mono font-bold text-sm flex items-center justify-center mb-3">02</div>
+                        <h4 class="font-heading font-bold text-sm text-white">Enter Bank-Linked UPI ID</h4>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                            Provide your UPI ID linked to a bank account held in the same PAN holder's name (BHIM, Google Pay, PhonePe, or Paytm).
+                        </p>
+                    </div>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4">
+                        <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 font-mono font-bold text-sm flex items-center justify-center mb-3">03</div>
+                        <h4 class="font-heading font-bold text-sm text-white">Approve Mandate Before 5 PM</h4>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                            Accept the block mandate request inside your UPI app before <strong>5:00 PM on closing day</strong>. Funds stay in your bank account until allotment.
+                        </p>
+                    </div>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4">
+                        <div class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-300 font-mono font-bold text-sm flex items-center justify-center mb-3">04</div>
+                        <h4 class="font-heading font-bold text-sm text-white">Allotment & Exchange Listing</h4>
+                        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                            Allotted shares credit directly to your Demat account prior to listing; unallotted funds are released automatically upon mandate expiry/revocation.
+                        </p>
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-slate-400 mt-5">
+                    <strong class="text-slate-300">Disclaimer:</strong> Indicative GMP figures are unofficial market observations for general awareness only and are not regulated by SEBI or stock exchanges. Review the Red Herring Prospectus (RHP) carefully before applying.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive SIP & Wealth Calculator Section -->
+    <section id="sip-calculator" class="py-16 sm:py-24 bg-slate-100/80 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-emerald-600 font-bold text-xs uppercase tracking-widest">Interactive Wealth Projection</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-950 mt-2">
+                    SIP & Compounding Wealth Calculator
+                </h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Model how disciplined monthly SIP investments compound over time across different return expectations and investment horizons.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Left Controls -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 space-y-8 border-b lg:border-b-0 lg:border-r border-slate-200">
+                        
+                        <!-- Control 1: Monthly SIP Amount -->
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <label for="sip-amount-input" class="font-semibold text-slate-800 text-sm sm:text-base">
+                                    Monthly SIP Amount
+                                </label>
+                                <div class="flex items-center bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5">
+                                    <span class="text-emerald-700 font-mono font-bold mr-1">₹</span>
+                                    <input type="number" id="sip-amount-input" min="500" max="200000" step="500" value="10000" 
+                                           class="w-24 bg-transparent text-right font-mono font-bold text-emerald-800 focus:outline-none">
+                                </div>
+                            </div>
+                            <input type="range" id="sip-amount-slider" min="500" max="200000" step="500" value="10000" class="w-full">
+                            <div class="flex justify-between text-xs font-mono text-slate-400 mt-1.5">
+                                <span>₹500</span>
+                                <span>₹50,000</span>
+                                <span>₹1,00,000</span>
+                                <span>₹2,00,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Control 2: Expected Annual Return Rate -->
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <label for="sip-rate-input" class="font-semibold text-slate-800 text-sm sm:text-base">
+                                    Expected Annual Return (% p.a.)
+                                </label>
+                                <div class="flex items-center bg-slate-100 border border-slate-300 rounded-xl px-3 py-1.5">
+                                    <input type="number" id="sip-rate-input" min="6" max="22" step="0.5" value="12.5" 
+                                           class="w-16 bg-transparent text-right font-mono font-bold text-navy-950 focus:outline-none">
+                                    <span class="text-navy-950 font-mono font-bold ml-1">%</span>
+                                </div>
+                            </div>
+                            <input type="range" id="sip-rate-slider" min="6" max="22" step="0.5" value="12.5" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1.5">
+                                <span>6% (Conservative)</span>
+                                <span>12.5% (Equity / Hybrid)</span>
+                                <span>22% (Aggressive Equity)</span>
+                            </div>
+                        </div>
+
+                        <!-- Control 3: Time Period (Years) -->
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <label for="sip-years-input" class="font-semibold text-slate-800 text-sm sm:text-base">
+                                    Investment Horizon (Years)
+                                </label>
+                                <div class="flex items-center bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5">
+                                    <input type="number" id="sip-years-input" min="1" max="35" step="1" value="15" 
+                                           class="w-14 bg-transparent text-right font-mono font-bold text-amber-800 focus:outline-none">
+                                    <span class="text-amber-800 font-mono font-bold ml-1.5">Yrs</span>
+                                </div>
+                            </div>
+                            <input type="range" id="sip-years-slider" min="1" max="35" step="1" value="15" class="w-full">
+                            <div class="flex justify-between text-xs font-mono text-slate-400 mt-1.5">
+                                <span>1 Yr</span>
+                                <span>10 Yrs</span>
+                                <span>20 Yrs</span>
+                                <span>35 Yrs</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Goal Presets -->
+                        <div class="pt-2">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2.5">Quick Goal Presets:</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="applyPreset(5000, 12, 10)" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 transition">
+                                    Wealth Creation (₹5k × 10 Yrs)
+                                </button>
+                                <button type="button" onclick="applyPreset(12000, 12.5, 15)" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 transition">
+                                    Child Education (₹12k × 15 Yrs)
+                                </button>
+                                <button type="button" onclick="applyPreset(20000, 13.5, 25)" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 transition">
+                                    Retirement Corpus (₹20k × 25 Yrs)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right KPI Cards & Chart.js Doughnut Visualization -->
+                    <div class="lg:col-span-5 p-6 sm:p-10 executive-mesh text-white flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <h3 class="font-heading font-bold text-lg text-white">Projected Maturity Breakdown</h3>
+                                <span id="gain-multiplier" class="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">2.9x</span>
+                            </div>
+
+                            <!-- Interactive Chart.js Doughnut Container -->
+                            <div class="relative w-48 h-48 mx-auto mb-6">
+                                <canvas id="sipDoughnutChart"></canvas>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-3">
+                                    <span class="text-[10px] text-slate-400 uppercase tracking-wider">Est. Gain %</span>
+                                    <span id="display-gain-pct" class="font-mono font-extrabold text-lg text-emerald-400 mt-0.5">+188%</span>
+                                </div>
+                            </div>
+
+                            <!-- Live KPI Cards -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                                <div class="bg-white/[0.05] border border-white/10 rounded-2xl p-3.5">
+                                    <span class="text-[11px] text-slate-400 flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> Invested Amount
+                                    </span>
+                                    <span id="display-invested" class="font-mono font-bold text-sm sm:text-base text-white block mt-1">₹18,00,000</span>
+                                </div>
+                                <div class="bg-white/[0.05] border border-white/10 rounded-2xl p-3.5">
+                                    <span class="text-[11px] text-slate-400 flex items-center gap-1.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Est. Wealth Gain
+                                    </span>
+                                    <span id="display-returns" class="font-mono font-bold text-sm sm:text-base text-emerald-400 block mt-1">₹33,85,200</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/[0.08] border border-gold-500/35 rounded-2xl p-4 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold text-slate-300 block">Total Maturity Value</span>
+                                    <span id="display-total-words" class="text-[11px] font-mono text-emerald-300 block mt-0.5">(51.85 Lakhs)</span>
+                                </div>
+                                <span id="display-total" class="font-mono font-extrabold text-lg sm:text-xl text-gold-500">₹51,85,200</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6">
+                            <a href="#contact" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition text-sm">
+                                <i class="fa-solid fa-rocket"></i> Start This SIP Plan
+                            </a>
+                            <p class="text-[11px] text-slate-400 text-center mt-2.5">
+                                *Illustrative projection only. Mutual fund returns are market-linked and not guaranteed.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-emerald-600 font-bold text-xs uppercase tracking-widest">Tailored Financial Architecture</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-950 mt-2">
+                    Core Services at AR INVESTMENT
+                </h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Structured solutions spanning Mutual Funds, SIPs, Mainboard IPO guidance, Stock Market onboarding, and Goal-Based Portfolio Planning.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="exec-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-navy-950 mb-2">Mutual Funds & SIPs</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Disciplined monthly SIPs, lumpsum allocations, STP/SWP cash-flow plans, and ELSS tax-saving schemes aligned to your risk profile.
+                        </p>
+                        <ul class="space-y-2 text-xs font-medium text-slate-700 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Automated SIP & Lumpsum Plans</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> ELSS Tax-Saving (Section 80C)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Regular Portfolio Rebalancing</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="text-emerald-700 hover:text-emerald-800 font-bold text-sm inline-flex items-center gap-1.5">
+                        Start a SIP <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="exec-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-navy-950 mb-2">Mainboard IPO Assistance</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Timely updates on open and upcoming NSE/BSE Mainboard IPOs, price bands, retail lot sizing, and UPI mandate application support.
+                        </p>
+                        <ul class="space-y-2 text-xs font-medium text-slate-700 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i> Live Subscription & GMP Tracking</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i> Retail ASBA & UPI Walkthrough</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i> Allotment & Listing Alerts</li>
+                        </ul>
+                    </div>
+                    <a href="#ipo-watch" class="text-amber-700 hover:text-amber-800 font-bold text-sm inline-flex items-center gap-1.5">
+                        View Live IPOs <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="exec-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 text-navy-900 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-navy-950 mb-2">Stock Market & Demat</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Paperless Demat onboarding, exchange index tracking (NSE, BSE, MCX, Global), and long-term equity discipline without speculation.
+                        </p>
+                        <ul class="space-y-2 text-xs font-medium text-slate-700 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-navy-900"></i> Paperless Demat Account Setup</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-navy-900"></i> Multi-Exchange Market Context</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-navy-900"></i> Long-Term Equity Hygiene</li>
+                        </ul>
+                    </div>
+                    <a href="#exchanges" class="text-navy-950 hover:text-emerald-700 font-bold text-sm inline-flex items-center gap-1.5">
+                        Check Live Exchanges <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="exec-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 border border-teal-200 text-teal-700 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-navy-950 mb-2">Goal-Based Planning</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Dedicated wealth buckets for retirement independence, higher education, family milestones, and emergency liquidity reserves.
+                        </p>
+                        <ul class="space-y-2 text-xs font-medium text-slate-700 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-teal-600"></i> Retirement & Education Mapping</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-teal-600"></i> Asset Allocation & Risk Review</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-teal-600"></i> Term & Family Health Protection</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="text-teal-700 hover:text-teal-800 font-bold text-sm inline-flex items-center gap-1.5">
+                        Plan Your Goals <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mutual Fund & Stock Market Knowledge Hub -->
+    <section id="market-info" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-emerald-600 font-bold text-xs uppercase tracking-widest">Investor Education Desk</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-950 mt-2">
+                    Mutual Fund & Stock Market Knowledge Hub
+                </h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Build clarity on fund categories, tax-efficient investing, compounding mechanics, and primary market fundamentals.
+                </p>
+            </div>
+
+            <!-- Interactive Knowledge Hub Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" role="tablist">
+                <button type="button" onclick="switchTab('categories')" id="tab-categories" class="tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-950 text-white shadow transition">
+                    <i class="fa-solid fa-layer-group mr-1.5"></i> Equity vs Hybrid vs Debt
+                </button>
+                <button type="button" onclick="switchTab('elss')" id="tab-elss" class="tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-file-invoice-dollar mr-1.5"></i> ELSS & Tax-Smart Investing
+                </button>
+                <button type="button" onclick="switchTab('compounding')" id="tab-compounding" class="tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-infinity mr-1.5"></i> Power of Compounding
+                </button>
+                <button type="button" onclick="switchTab('ipobasics')" id="tab-ipobasics" class="tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-chart-candlestick mr-1.5"></i> Mainboard IPO Basics
+                </button>
+            </div>
+
+            <!-- Tab 1: Equity vs Hybrid vs Debt -->
+            <div id="content-categories" class="tab-content grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="exec-card rounded-2xl p-6">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Long-Term Growth</span>
+                    <h3 class="font-heading font-bold text-lg text-navy-950 mt-3">Equity Mutual Funds</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Invests across Large, Flexi, Mid, and Small Cap equities. Designed to beat long-term inflation over a 5 to 10+ year horizon with higher interim volatility.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+                        <span>Horizon: <strong>5+ Years</strong></span>
+                        <span>Volatility: <strong>Moderate–High</strong></span>
+                    </div>
+                </div>
+
+                <div class="exec-card rounded-2xl p-6">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">Balanced Allocation</span>
+                    <h3 class="font-heading font-bold text-lg text-navy-950 mt-3">Hybrid & Balanced Funds</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Blends equities with debt and/or gold within a single scheme, smoothing portfolio drawdowns while maintaining participation in economic expansion.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+                        <span>Horizon: <strong>3–5+ Years</strong></span>
+                        <span>Volatility: <strong>Moderate</strong></span>
+                    </div>
+                </div>
+
+                <div class="exec-card rounded-2xl p-6">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-navy-900">Stability & Liquidity</span>
+                    <h3 class="font-heading font-bold text-lg text-navy-950 mt-3">Debt & Liquid Funds</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Focuses on high-credit-quality money market and fixed-income instruments for short-term goals, emergency reserves, and systematic transfer (STP) buffers.
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+                        <span>Horizon: <strong>Days to 3 Yrs</strong></span>
+                        <span>Volatility: <strong>Low</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: ELSS & Tax-Smart Investing -->
+            <div id="content-elss" class="tab-content hidden">
+                <div class="exec-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                    <div class="space-y-2.5 max-w-3xl">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white">Section 80C • 3-Year Lock-In</span>
+                        <h3 class="font-heading font-bold text-2xl text-navy-950">ELSS & Tax-Smart Portfolio Planning</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Equity Linked Savings Schemes (ELSS) offer tax deductions up to <strong>₹1,50,000</strong> under Section 80C (Old Tax Regime) with the shortest 3-year statutory lock-in among 80C tax-saving options. Pairing ELSS with goal-mapped asset allocation and tax-aware holding periods helps protect net post-tax wealth.
+                        </p>
+                    </div>
+                    <a href="#contact" class="shrink-0 bg-navy-950 hover:bg-navy-800 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition">
+                        Consult on Tax & SIPs →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tab 3: Power of Compounding -->
+            <div id="content-compounding" class="tab-content hidden">
+                <div class="exec-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-8 space-y-2.5">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Time in Market > Timing the Market</span>
+                        <h3 class="font-heading font-bold text-2xl text-navy-950">How Compounding Multiplies Patient Capital</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Compounding occurs when investment gains stay invested and generate returns of their own. In long-term SIPs, the largest share of final wealth typically emerges in the later years—making early commencement and consistency far more impactful than chasing short-term market noise.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                        <span class="text-xs font-semibold text-slate-500 block">Key Discipline Rule</span>
+                        <span class="font-mono font-extrabold text-xl text-emerald-700 block mt-1">Stay Invested</span>
+                        <p class="text-xs text-slate-600 mt-1">Avoid interrupting long-term SIPs during temporary market corrections.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Mainboard IPO Basics -->
+            <div id="content-ipobasics" class="tab-content hidden">
+                <div class="exec-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <h4 class="font-heading font-bold text-base text-navy-950">Price Band & Cut-Off</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            Mainboard IPOs specify a floor and cap price band. Retail investors (applications up to ₹2 Lakhs) can bid at the upper band via the Cut-Off option.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-base text-navy-950">Retail vs HNI vs QIB</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            Allotment rules differ across Retail Individual Investors (RII), Non-Institutional Investors (NII/HNI), and Qualified Institutional Buyers (QIB).
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-base text-navy-950">Fundamentals Over Hype</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            Evaluate revenue growth, operating margins, debt levels, promoter track record, and valuation multiples from the RHP rather than relying solely on GMP.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Consultation Section -->
+    <section id="contact" class="py-16 sm:py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="executive-mesh rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Left Direct Contact Info with One-Click Copy -->
+                    <div class="lg:col-span-5 p-8 sm:p-10 text-white flex flex-col justify-between bg-navy-950/50">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold mb-4">
+                                Direct Advisory Desk
+                            </span>
+                            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold leading-tight">
+                                Connect with AR INVESTMENT
+                            </h2>
+                            <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                                Reach out for Mutual Fund SIP planning, Mainboard IPO guidance, Demat assistance, or a structured portfolio review.
+                            </p>
+
+                            <div class="space-y-4 mt-7">
+                                <!-- Mobile Copy Card -->
+                                <div class="p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-phone-volume"></i>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <span class="text-[11px] text-slate-400 block">Mobile & WhatsApp</span>
+                                            <a href="tel:+918200570102" class="font-mono font-bold text-sm text-white hover:text-emerald-400 transition block truncate">
+                                                +91 8200570102
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="copyContactValue('+91 8200570102', 'Mobile number')"
+                                            class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 shrink-0 transition">
+                                        Copy
+                                    </button>
+                                </div>
+
+                                <!-- Email Copy Card -->
+                                <div class="p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-500 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-envelope-open-text"></i>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <span class="text-[11px] text-slate-400 block">Official Email</span>
+                                            <a href="mailto:archaudhary093@gmail.com" class="font-medium text-xs sm:text-sm text-white hover:text-gold-500 transition block truncate">
+                                                archaudhary093@gmail.com
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="copyContactValue('archaudhary093@gmail.com', 'Email address')"
+                                            class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 shrink-0 transition">
+                                        Copy
+                                    </button>
+                                </div>
+
+                                <div class="flex items-start gap-3 px-1 pt-1">
+                                    <i class="fa-solid fa-location-dot text-sky-400 mt-1"></i>
+                                    <div class="text-xs text-slate-300">
+                                        <strong class="text-white">AR INVESTMENT</strong> • Anand, Gujarat, India (Serving Clients Pan-India)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-white/10">
+                            <a href="https://wa.me/918200570102?text=Hello%20AR%20INVESTMENT%20(+91%208200570102),%20I%20would%20like%20guidance%20regarding%20Mutual%20Fund%20SIPs,%20Mainboard%20IPOs,%20and%20Wealth%20Planning." 
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-navy-950 font-bold py-3.5 px-5 rounded-xl shadow-lg transition text-sm">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp +91 8200570102
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Consultation Request Form -->
+                    <div class="lg:col-span-7 p-8 sm:p-10 bg-white">
+                        <h3 class="font-heading font-bold text-2xl text-navy-950 mb-1">Request a Callback or Advisory Slot</h3>
+                        <p class="text-slate-500 text-sm mb-6">Share your details below—we respond promptly via call, WhatsApp, or email (<span class="font-medium text-slate-700">archaudhary093@gmail.com</span>).</p>
+
+                        <form id="inquiry-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="full-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Full Name *</label>
+                                    <input type="text" id="full-name" required placeholder="Enter your full name"
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label for="mobile" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Mobile Number *</label>
+                                    <input type="tel" id="mobile" required pattern="[0-9]{10}" placeholder="10-digit Mobile Number"
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm font-mono transition">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="email-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Your Email (Optional)</label>
+                                    <input type="email" id="email-input" placeholder="name@example.com"
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label for="goal" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Advisory Topic</label>
+                                    <select id="goal" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm bg-white transition">
+                                        <option value="Mutual Funds & Monthly SIP">Mutual Funds & Monthly SIP</option>
+                                        <option value="Mainboard IPO Application / UPI Help">Mainboard IPO Application / UPI Help</option>
+                                        <option value="Stock Market & Demat Guidance">Stock Market & Demat Guidance</option>
+                                        <option value="Goal-Based Wealth & Retirement Plan">Goal-Based Wealth & Retirement Plan</option>
+                                        <option value="ELSS Tax Saving (Section 80C)">ELSS Tax Saving (Section 80C)</option>
+                                        <option value="Existing Portfolio Review">Existing Portfolio Review</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Notes / Target Goal / IPO Name</label>
+                                <textarea id="message" rows="3" placeholder="Share your monthly SIP budget, target goal, or Mainboard IPO query..."
+                                          class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm transition"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-navy-950 hover:bg-navy-800 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                                <i class="fa-solid fa-paper-plane text-emerald-400"></i> Submit Consultation Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Regulatory Disclaimer -->
+    <footer class="bg-navy-950 text-slate-400 pt-14 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
+                <!-- Col 1: Brand & Contact -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-heading font-extrabold">AR</div>
+                        <span class="font-heading font-extrabold text-lg text-white">AR <span class="text-emerald-400">INVESTMENT</span></span>
+                    </div>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                        AMFI-Registered Mutual Fund Distributor, Mainboard IPO Desk & Goal-Based Wealth Partner.
+                    </p>
+                    <div class="pt-1 space-y-1.5 text-xs">
+                        <a href="tel:+918200570102" class="flex items-center gap-2 text-slate-300 hover:text-emerald-400 font-mono transition">
+                            <i class="fa-solid fa-phone text-emerald-400"></i> +91 8200570102
+                        </a>
+                        <a href="mailto:archaudhary093@gmail.com" class="flex items-center gap-2 text-slate-300 hover:text-gold-500 transition">
+                            <i class="fa-solid fa-envelope text-gold-500"></i> archaudhary093@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#exchanges" class="hover:text-emerald-400 transition">Live Stock Exchanges</a></li>
+                        <li><a href="#ipo-watch" class="hover:text-emerald-400 transition">Live Mainboard IPO Watch</a></li>
+                        <li><a href="#sip-calculator" class="hover:text-emerald-400 transition">SIP & Wealth Calculator</a></li>
+                        <li><a href="#services" class="hover:text-emerald-400 transition">Advisory & Distribution Services</a></li>
+                        <li><a href="#market-info" class="hover:text-emerald-400 transition">Mutual Fund Knowledge Hub</a></li>
+                        <li><a href="#contact" class="hover:text-emerald-400 transition">Book Consultation</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Solutions -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Solutions</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li>Systematic Investment Plans (SIP)</li>
+                        <li>Mainboard IPO & Retail UPI Guide</li>
+                        <li>Equity, Hybrid & Debt Funds</li>
+                        <li>ELSS Tax Saving (Section 80C)</li>
+                        <li>Goal-Based Retirement & Education</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Investor Resources -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Investor Resources</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="https://www.amfiindia.com/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">AMFI India Official Portal</a></li>
+                        <li><a href="https://www.sebi.gov.in/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">SEBI Investor Education</a></li>
+                        <li><a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">SEBI SCORES Portal</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Regulatory Risk Disclaimer -->
+            <div class="py-6 border-b border-slate-800/80">
+                <p class="text-[11px] leading-relaxed text-slate-400">
+                    <strong class="text-slate-300">Risk Disclaimer:</strong> Mutual fund and equity/IPO investments are subject to market risks. Please read all scheme-related documents and Red Herring Prospectuses (RHPs) carefully before investing. Past performance or indicative Grey Market Premium (GMP) figures are not indicative of future results, nor do they guarantee returns. AR INVESTMENT acts as an AMFI-registered distributor and informational desk and does not assure fixed or guaranteed returns.
+                </p>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+                <p>© <span id="current-year"></span> AR INVESTMENT. All Rights Reserved.</p>
+                <p class="font-mono text-[11px]">+91 8200570102 • archaudhary093@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive IPO Application / Guidance Modal -->
+    <div id="ipo-guidance-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button type="button" onclick="closeIpoModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">AR INVESTMENT • IPO Desk</span>
+                    <h3 id="ipo-modal-title" class="font-heading font-extrabold text-xl text-navy-950">Apply / Request IPO Guidance</h3>
+                </div>
+            </div>
+
+            <p id="ipo-modal-subtitle" class="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">
+                Get UPI mandate assistance, retail lot details, or callback support from <strong class="text-navy-950">+91 8200570102</strong>.
+            </p>
+
+            <form id="ipo-quick-form" class="space-y-3.5">
+                <input type="hidden" id="ipo-selected-name" value="">
+                <div>
+                    <label for="ipo-client-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Investor Full Name *</label>
+                    <input type="text" id="ipo-client-name" required placeholder="Enter your full name as per PAN"
+                           class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="ipo-client-mobile" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Mobile Number *</label>
+                        <input type="tel" id="ipo-client-mobile" required pattern="[0-9]{10}" placeholder="10-digit Mobile"
+                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 outline-none text-sm font-mono">
+                    </div>
+                    <div>
+                        <label for="ipo-client-category" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Investor Category</label>
+                        <select id="ipo-client-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm bg-white">
+                            <option value="Retail (Up to ₹2 Lakhs)">Retail (Up to ₹2 Lakhs)</option>
+                            <option value="sHNI (₹2L – ₹10L)">sHNI (₹2L – ₹10L)</option>
+                            <option value="bHNI (Above ₹10L)">bHNI (Above ₹10L)</option>
+                            <option value="Need New Demat Account">Need New Demat Account</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                    <button type="submit" class="flex-1 bg-navy-950 hover:bg-navy-800 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-emerald-400"></i> Request Callback
+                    </button>
+                    <a id="ipo-modal-wa-direct" href="#" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 bg-[#25D366] hover:bg-[#20bd5a] text-navy-950 font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp +91 8200570102
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- General Confirmation / Copy Feedback Modal (Replaces alert()) -->
+    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-200 transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="modal-heading" class="font-heading font-extrabold text-2xl text-navy-950">Request Confirmed</h3>
+            <p id="modal-message" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Your consultation request has been received by <strong>AR INVESTMENT</strong>.
+            </p>
+            <div class="mt-6 space-y-2.5">
+                <a id="modal-whatsapp-link" href="https://wa.me/918200570102" target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-navy-950 font-bold py-3 px-4 rounded-xl text-sm transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Continue on WhatsApp (+91 8200570102)
+                </a>
+                <button type="button" onclick="closeModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-3 px-4 rounded-xl text-sm transition">
+                    Close Window
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CONTACT_PHONE_DISPLAY = '+91 8200570102';
+        const CONTACT_PHONE_RAW = '918200570102';
+        const CONTACT_EMAIL = 'archaudhary093@gmail.com';
+
+        // Set Current Year in Footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Copy Contact Details Helper using execCommand fallback for iFrame compatibility
+        function copyContactValue(value, label) {
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = value;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                document.getElementById('modal-heading').textContent = 'Copied to Clipboard';
+                document.getElementById('modal-message').innerHTML = `${label} <strong>${value}</strong> has been copied. You can reach <strong>AR INVESTMENT</strong> anytime at <strong>${CONTACT_PHONE_DISPLAY}</strong> or <strong>${CONTACT_EMAIL}</strong>.`;
+                document.getElementById('modal-whatsapp-link').href = `https://wa.me/${CONTACT_PHONE_RAW}?text=${encodeURIComponent('Hello AR INVESTMENT, I would like to connect regarding Mutual Funds, SIPs, and Mainboard IPOs.')}`;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } catch (err) {
+                // Silent fallback if clipboard access is restricted
+            }
+        }
+
+        // ==========================================
+        // 1. LIVE MAINBOARD IPO DATA (AS OF 29 NOV 2026)
+        // ==========================================
+        const mainboardIpos = [
+            {
+                id: 'foodlink',
+                company: 'Foodlink F&B Holdings (India) Ltd.',
+                sector: 'Hospitality & Food Services',
+                status: 'open',
+                statusLabel: 'Open Now',
+                dates: '26 Nov – 30 Nov 2026',
+                priceBand: '₹181 – ₹191',
+                issueSize: '₹360.76 Cr',
+                lotSize: '78 Shares (₹14,898)',
+                subscription: '1.49x Total (Retail: 4.09x)',
+                gmp: '+₹3.50 (+1.83%)',
+                gmpPositive: true,
+                allotmentDate: '01 Dec 2026',
+                listingDate: '03 Dec 2026'
+            },
+            {
+                id: 'airpro',
+                company: 'Airpro Technology India Ltd.',
+                sector: 'Industrial & Air Engineering',
+                status: 'open',
+                statusLabel: 'Open Now',
+                dates: '27 Nov – 01 Dec 2026',
+                priceBand: '₹99',
+                issueSize: 'Mainboard Issue',
+                lotSize: 'Retail Lot Available',
+                subscription: 'Live Bidding Active',
+                gmp: 'Active Primary Issue',
+                gmpPositive: true,
+                allotmentDate: '02 Dec 2026',
+                listingDate: '04 Dec 2026'
+            },
+            {
+                id: 'matangi',
+                company: 'Matangi Rubber Ltd.',
+                sector: 'Specialty Polymers & Rubber',
+                status: 'upcoming',
+                statusLabel: 'Upcoming',
+                dates: '01 Dec – 03 Dec 2026',
+                priceBand: '₹163 – ₹172',
+                issueSize: '₹125.16 Cr',
+                lotSize: 'TBA (Opens 01 Dec)',
+                subscription: 'Opens 01 Dec 2026',
+                gmp: 'Pre-Open Watch',
+                gmpPositive: null,
+                allotmentDate: '04 Dec 2026',
+                listingDate: '08 Dec 2026'
+            },
+            {
+                id: 'swara',
+                company: 'Swara Baby Products Ltd.',
+                sector: 'Consumer & Hygiene Care',
+                status: 'upcoming',
+                statusLabel: 'Upcoming',
+                dates: '02 Dec – 04 Dec 2026',
+                priceBand: '₹105 – ₹111',
+                issueSize: '₹799.88 Cr',
+                lotSize: 'TBA (Opens 02 Dec)',
+                subscription: 'Opens 02 Dec 2026',
+                gmp: 'Pre-Open Watch',
+                gmpPositive: null,
+                allotmentDate: '07 Dec 2026',
+                listingDate: '09 Dec 2026'
+            },
+            {
+                id: 'monomark',
+                company: 'Monomark Engineering (India) Ltd.',
+                sector: 'Precision Engineering',
+                status: 'upcoming',
+                statusLabel: 'Upcoming',
+                dates: '02 Dec – 04 Dec 2026',
+                priceBand: '₹60 – ₹65',
+                issueSize: '₹175.50 Cr',
+                lotSize: 'TBA (Opens 02 Dec)',
+                subscription: 'Opens 02 Dec 2026',
+                gmp: 'Pre-Open Watch',
+                gmpPositive: null,
+                allotmentDate: '07 Dec 2026',
+                listingDate: '09 Dec 2026'
+            },
+            {
+                id: 'integris',
+                company: 'Integris Medtech Ltd.',
+                sector: 'Healthcare & Medical Devices',
+                status: 'upcoming',
+                statusLabel: 'Upcoming',
+                dates: 'Opens 04 Dec 2026',
+                priceBand: 'Price Band Awaited',
+                issueSize: '₹600.00 Cr',
+                lotSize: 'TBA',
+                subscription: 'Opens 04 Dec 2026',
+                gmp: 'RHP Filed',
+                gmpPositive: null,
+                allotmentDate: 'TBA',
+                listingDate: 'TBA'
+            },
+            {
+                id: 'mahanadi',
+                company: 'Mahanadi Coalfields Ltd.',
+                sector: 'Energy & Coal Mining (PSU)',
+                status: 'listed',
+                statusLabel: 'Recently Listed',
+                dates: 'Listed 27 Nov 2026',
+                priceBand: 'Issue Price: ₹136',
+                issueSize: '₹8,997.52 Cr',
+                lotSize: 'NSE & BSE Listed',
+                subscription: 'Subscribed 1.52x',
+                gmp: 'Listed ₹134.00 (-1.47%)',
+                gmpPositive: false,
+                allotmentDate: 'Completed',
+                listingDate: '27 Nov 2026'
+            },
+            {
+                id: 'crystal',
+                company: 'Crystal Crop Protection Ltd.',
+                sector: 'Agrochemicals & Crop Science',
+                status: 'listed',
+                statusLabel: 'Recently Listed',
+                dates: 'Listed 26 Nov 2026',
+                priceBand: 'Issue Price: ₹272',
+                issueSize: '₹455.72 Cr',
+                lotSize: 'NSE & BSE Listed',
+                subscription: 'Subscribed 17.68x',
+                gmp: 'Strong Demand (17.68x)',
+                gmpPositive: true,
+                allotmentDate: 'Completed',
+                listingDate: '26 Nov 2026'
+            }
+        ];
+
+        let currentIpoFilter = 'all';
+
+        function renderIpoCards() {
+            const grid = document.getElementById('ipo-cards-grid');
+            if (!grid) return;
+
+            const filtered = currentIpoFilter === 'all'
+                ? mainboardIpos
+                : mainboardIpos.filter(ipo => ipo.status === currentIpoFilter);
+
+            grid.innerHTML = filtered.map(ipo => {
+                let statusBadgeClass = '';
+                let statusDot = '';
+                let ctaLabel = 'Apply / Get Guidance';
+                let ctaClass = 'bg-navy-950 hover:bg-navy-800 text-white';
+
+                if (ipo.status === 'open') {
+                    statusBadgeClass = 'bg-emerald-100 text-emerald-800 border border-emerald-200';
+                    statusDot = '<span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>';
+                    ctaLabel = 'Apply / UPI Guidance';
+                    ctaClass = 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm';
+                } else if (ipo.status === 'upcoming') {
+                    statusBadgeClass = 'bg-amber-100 text-amber-800 border border-amber-200';
+                    statusDot = '<i class="fa-regular fa-clock text-[10px]"></i>';
+                    ctaLabel = 'Get IPO Alert & RHP Info';
+                } else {
+                    statusBadgeClass = 'bg-slate-200 text-slate-800 border border-slate-300';
+                    statusDot = '<i class="fa-solid fa-check-double text-[10px]"></i>';
+                    ctaLabel = 'Post-Listing Query';
+                    ctaClass = 'bg-slate-800 hover:bg-navy-950 text-white';
+                }
+
+                let gmpBadgeClass = 'bg-slate-100 text-slate-700';
+                if (ipo.gmpPositive === true) gmpBadgeClass = 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+                if (ipo.gmpPositive === false) gmpBadgeClass = 'bg-rose-50 text-rose-700 border border-rose-200';
+
+                return `
+                    <div class="exec-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <!-- Top Status & Board Tag -->
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${statusBadgeClass}">
+                                    ${statusDot} ${ipo.statusLabel}
+                                </span>
+                                <span class="text-[11px] font-mono font-semibold text-slate-400">
+                                    NSE • BSE
+                                </span>
+                            </div>
+
+                            <!-- Company Name & Sector -->
+                            <h3 class="font-heading font-extrabold text-lg text-navy-950 leading-snug">
+                                ${ipo.company}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5 mb-4">${ipo.sector}</p>
+
+                            <!-- Key Metrics Grid -->
+                            <div class="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs mb-4">
+                                <div>
+                                    <span class="text-slate-400 block text-[11px]">Offer Dates</span>
+                                    <span class="font-mono font-bold text-slate-800 mt-0.5 block">${ipo.dates}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block text-[11px]">Price Band</span>
+                                    <span class="font-mono font-bold text-navy-950 mt-0.5 block">${ipo.priceBand}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block text-[11px]">Issue Size</span>
+                                    <span class="font-mono font-bold text-slate-800 mt-0.5 block">${ipo.issueSize}</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block text-[11px]">Min Retail Lot</span>
+                                    <span class="font-mono font-bold text-slate-800 mt-0.5 block">${ipo.lotSize}</span>
+                                </div>
+                            </div>
+
+                            <!-- Subscription & GMP / Listing Highlight -->
+                            <div class="space-y-2 text-xs mb-5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="text-slate-500 shrink-0">Subscription:</span>
+                                    <span class="font-mono font-bold text-navy-950 text-right">${ipo.subscription}</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-slate-500 shrink-0">${ipo.status === 'listed' ? 'Listing Cue:' : 'Indicative GMP:'}</span>
+                                    <span class="px-2 py-0.5 rounded-md font-mono font-bold text-[11px] ${gmpBadgeClass}">${ipo.gmp}</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100 text-[11px] font-mono text-slate-500">
+                                    <span>Allot: <strong class="text-slate-700">${ipo.allotmentDate}</strong></span>
+                                    <span>List: <strong class="text-slate-700">${ipo.listingDate}</strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <button type="button" onclick="openIpoModal('${ipo.company.replace(/'/g, "\\'")}')"
+                                class="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 ${ctaClass}">
+                            <span>${ctaLabel}</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterIPOs(statusFilter) {
+            currentIpoFilter = statusFilter;
+            document.querySelectorAll('.ipo-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-navy-950', 'text-white', 'shadow');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+            const activeBtn = document.getElementById('ipo-filter-' + statusFilter);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+                activeBtn.classList.add('bg-navy-950', 'text-white', 'shadow');
+            }
+            renderIpoCards();
+        }
+
+        // IPO Guidance Modal Functions
+        const ipoModal = document.getElementById('ipo-guidance-modal');
+        const ipoModalTitle = document.getElementById('ipo-modal-title');
+        const ipoModalSubtitle = document.getElementById('ipo-modal-subtitle');
+        const ipoSelectedNameInput = document.getElementById('ipo-selected-name');
+        const ipoModalWaDirect = document.getElementById('ipo-modal-wa-direct');
+
+        function openIpoModal(companyName) {
+            ipoSelectedNameInput.value = companyName;
+            ipoModalTitle.textContent = companyName;
+            ipoModalSubtitle.innerHTML = `Apply or request UPI mandate guidance for <strong class="text-navy-950">${companyName}</strong> via <strong>AR INVESTMENT</strong> (<span class="font-mono">${CONTACT_PHONE_DISPLAY}</span>).`;
+
+            const waMsg = encodeURIComponent(`Hello AR INVESTMENT (${CONTACT_PHONE_DISPLAY}), I would like IPO application & UPI mandate guidance for: ${companyName}.`);
+            ipoModalWaDirect.href = `https://wa.me/${CONTACT_PHONE_RAW}?text=${waMsg}`;
+
+            ipoModal.classList.remove('hidden');
+            ipoModal.classList.add('flex');
+        }
+
+        function closeIpoModal() {
+            ipoModal.classList.add('hidden');
+            ipoModal.classList.remove('flex');
+        }
+
+        document.getElementById('ipo-quick-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const ipoName = ipoSelectedNameInput.value;
+            const investorName = document.getElementById('ipo-client-name').value.trim();
+            const investorMobile = document.getElementById('ipo-client-mobile').value.trim();
+            const investorCategory = document.getElementById('ipo-client-category').value;
+
+            closeIpoModal();
+
+            const goalSelect = document.getElementById('goal');
+            const msgBox = document.getElementById('message');
+            if (goalSelect) goalSelect.value = 'Mainboard IPO Application / UPI Help';
+            if (msgBox) msgBox.value = `Mainboard IPO: ${ipoName} | Category: ${investorCategory}`;
+
+            document.getElementById('modal-heading').textContent = 'IPO Request Logged';
+            modalMessage.innerHTML = `Thank you, <strong>${investorName}</strong>! Your request for <strong>${ipoName}</strong> (${investorCategory}) is noted. <strong>AR INVESTMENT</strong> (<span class="font-mono">${CONTACT_PHONE_DISPLAY}</span> / ${CONTACT_EMAIL}) will assist your callback to <strong>+91 ${investorMobile}</strong>.`;
+
+            const waText = encodeURIComponent(
+                `Hello AR INVESTMENT,\nName: ${investorName}\nMobile: ${investorMobile}\nIPO: ${ipoName}\nCategory: ${investorCategory}`
+            );
+            modalWhatsappLink.href = `https://wa.me/${CONTACT_PHONE_RAW}?text=${waText}`;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('ipo-quick-form').reset();
+        });
+
+        // ==========================================
+        // 2. MULTI-EXCHANGE LIVE TICKER & DASHBOARD DATA
+        // ==========================================
+        const marketData = {
+            NSE: [
+                { id: 'nifty50', exchange: 'NSE', name: 'NIFTY 50', price: 25607.20, change: -276.90, pct: -1.07, low: 25510.00, high: 25895.40, prefix: '' },
+                { id: 'niftybank', exchange: 'NSE', name: 'NIFTY BANK', price: 63040.90, change: -495.60, pct: -0.78, low: 62880.15, high: 63590.00, prefix: '' },
+                { id: 'niftyit', exchange: 'NSE', name: 'NIFTY IT', price: 42185.45, change: 318.20, pct: 0.76, low: 41790.00, high: 42310.60, prefix: '' },
+                { id: 'indiavix', exchange: 'NSE', name: 'INDIA VIX', price: 16.55, change: -0.29, pct: -1.75, low: 16.10, high: 17.25, prefix: '' }
+            ],
+            BSE: [
+                { id: 'sensex', exchange: 'BSE', name: 'SENSEX', price: 84125.40, change: -763.95, pct: -0.90, low: 83890.00, high: 84910.25, prefix: '' },
+                { id: 'bsemid', exchange: 'BSE', name: 'BSE MIDCAP', price: 47892.65, change: 184.30, pct: 0.39, low: 47550.00, high: 48020.80, prefix: '' },
+                { id: 'bsesml', exchange: 'BSE', name: 'BSE SMALLCAP', price: 54318.10, change: 312.45, pct: 0.58, low: 53940.00, high: 54490.00, prefix: '' }
+            ],
+            MCX: [
+                { id: 'mcxgold', exchange: 'MCX', name: 'MCX GOLD 24K (10g)', price: 125890.00, change: 2030.00, pct: 1.64, low: 123950.00, high: 126250.00, prefix: '₹' },
+                { id: 'mcxsilver', exchange: 'MCX', name: 'MCX SILVER (1kg)', price: 156400.00, change: 3217.00, pct: 2.10, low: 153200.00, high: 157100.00, prefix: '₹' },
+                { id: 'mcxcrude', exchange: 'MCX', name: 'MCX CRUDE OIL', price: 6145.00, change: -42.00, pct: -0.68, low: 6110.00, high: 6220.00, prefix: '₹' }
+            ],
+            GLOBAL: [
+                { id: 'giftnifty', exchange: 'GIFT NIFTY', name: 'GIFT NIFTY', price: 25708.50, change: 38.50, pct: 0.15, low: 25620.00, high: 25780.00, prefix: '' },
+                { id: 'nasdaq', exchange: 'US', name: 'NASDAQ', price: 23585.80, change: -147.15, pct: -0.62, low: 23490.00, high: 23760.50, prefix: '' },
+                { id: 'dowjones', exchange: 'NYSE', name: 'DOW JONES', price: 50182.95, change: 165.05, pct: 0.33, low: 49980.00, high: 50290.40, prefix: '' },
+                { id: 'nikkei', exchange: 'JPX', name: 'NIKKEI 225', price: 58711.11, change: 1213.20, pct: 2.11, low: 57600.00, high: 58890.00, prefix: '' }
+            ]
+        };
+
+        let activeExchange = 'NSE';
+        let isFeedLive = true;
+        let lastDirections = {};
+
+        function formatMarketNum(val, prefix = '') {
+            return prefix + val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function renderTopTicker() {
+            const track = document.getElementById('live-ticker-track');
+            if (!track) return;
+
+            const allItems = [
+                marketData.NSE[0],    // NIFTY 50
+                marketData.BSE[0],    // SENSEX
+                marketData.NSE[1],    // NIFTY BANK
+                marketData.NSE[2],    // NIFTY IT
+                marketData.GLOBAL[0], // GIFT NIFTY
+                marketData.MCX[0],    // MCX GOLD 24K
+                marketData.MCX[1],    // MCX SILVER
+                marketData.GLOBAL[1], // NASDAQ
+                marketData.GLOBAL[2], // DOW JONES
+                marketData.GLOBAL[3], // NIKKEI 225
+                marketData.NSE[3]     // INDIA VIX
+            ];
+
+            const createItemHTML = (item) => {
+                const isUp = item.pct >= 0;
+                const colorClass = isUp ? 'text-emerald-400' : 'text-rose-400';
+                const arrow = isUp ? '▲' : '▼';
+                const sign = isUp ? '+' : '';
+                return `
+                    <div class="inline-flex items-center gap-2 shrink-0">
+                        <span class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-bold text-slate-300">${item.exchange}</span>
+                        <span class="font-bold text-white">${item.name}</span>
+                        <span class="font-mono text-slate-200">${formatMarketNum(item.price, item.prefix)}</span>
+                        <span class="font-mono font-semibold ${colorClass}">${arrow} ${sign}${item.pct.toFixed(2)}%</span>
+                        <span class="text-slate-700 ml-2">|</span>
+                    </div>
+                `;
+            };
+
+            const singleBatch = allItems.map(createItemHTML).join('');
+            track.innerHTML = singleBatch + singleBatch;
+        }
+
+        function renderExchangeDashboard() {
+            const container = document.getElementById('exchange-indices-container');
+            if (!container) return;
+
+            const items = marketData[activeExchange] || marketData.NSE;
+
+            container.innerHTML = items.map(item => {
+                const isUp = item.pct >= 0;
+                const badgeBg = isUp ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30' : 'bg-rose-500/20 text-rose-300 border-rose-400/30';
+                const textColor = isUp ? 'text-emerald-400' : 'text-rose-400';
+                const sign = isUp ? '+' : '';
+                const arrowIcon = isUp ? 'fa-caret-up' : 'fa-caret-down';
+
+                const rangeSpan = Math.max(0.01, item.high - item.low);
+                const pctPos = Math.min(96, Math.max(4, ((item.price - item.low) / rangeSpan) * 100));
+
+                const flashClass = lastDirections[item.id] === 'up' ? 'tick-up' : (lastDirections[item.id] === 'down' ? 'tick-down' : '');
+
+                return `
+                    <div class="bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 rounded-xl p-3 transition ${flashClass}">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-navy-800 text-sky-300 border border-sky-400/20">${item.exchange}</span>
+                                    <h3 class="font-heading font-bold text-sm text-white">${item.name}</h3>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-heading font-extrabold text-sm sm:text-base text-white font-mono">
+                                    ${formatMarketNum(item.price, item.prefix)}
+                                </div>
+                                <div class="inline-flex items-center gap-1 text-[11px] font-semibold ${textColor} font-mono">
+                                    <i class="fa-solid ${arrowIcon}"></i>
+                                    <span>${sign}${item.change.toFixed(2)} (${sign}${item.pct.toFixed(2)}%)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Intraday Low / High Range Bar -->
+                        <div class="mt-2 pt-2 border-t border-white/5">
+                            <div class="flex justify-between text-[10px] text-slate-400 font-mono mb-1">
+                                <span>L: ${formatMarketNum(item.low, item.prefix)}</span>
+                                <span class="px-1.5 rounded border ${badgeBg} text-[9px] font-sans font-bold">${isUp ? 'GAINING' : 'SOFT'}</span>
+                                <span>H: ${formatMarketNum(item.high, item.prefix)}</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-800 rounded-full relative overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-rose-500 via-gold-500 to-emerald-500 opacity-75 w-full"></div>
+                                <span style="left: ${pctPos}%" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-white shadow border border-navy-950"></span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const now = new Date();
+            const timeEl = document.getElementById('last-updated-time');
+            if (timeEl) {
+                timeEl.textContent = 'Updated: ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            }
+        }
+
+        function selectExchange(exchangeKey) {
+            activeExchange = exchangeKey;
+            document.querySelectorAll('.ex-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white', 'shadow');
+                btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
+            });
+            const activeBtn = document.getElementById('ex-tab-' + exchangeKey);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
+                activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow');
+            }
+            lastDirections = {};
+            renderExchangeDashboard();
+        }
+
+        function toggleLiveFeed() {
+            isFeedLive = !isFeedLive;
+            const icon = document.getElementById('toggle-feed-icon');
+            const text = document.getElementById('toggle-feed-text');
+            const barIcon = document.getElementById('ticker-bar-icon');
+            const barText = document.getElementById('ticker-bar-text');
+            const track = document.getElementById('live-ticker-track');
+            const cardLabel = document.getElementById('card-live-label');
+            const cardDot = document.getElementById('card-live-dot');
+            const topPing = document.getElementById('top-live-ping');
+            const topDot = document.getElementById('top-live-dot');
+
+            if (isFeedLive) {
+                icon.className = 'fa-solid fa-pause text-gold-500';
+                text.textContent = 'Pause Feed';
+                if (barIcon) barIcon.className = 'fa-solid fa-pause text-gold-500 text-[10px]';
+                if (barText) barText.textContent = 'Live';
+                if (track) track.classList.remove('paused');
+                cardLabel.textContent = 'LIVE • Multi-Exchange Feed';
+                cardLabel.className = 'text-[11px] uppercase tracking-wider text-emerald-400 font-bold';
+                cardDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+                topPing.classList.remove('hidden');
+                topDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500';
+            } else {
+                icon.className = 'fa-solid fa-play text-emerald-400';
+                text.textContent = 'Resume Feed';
+                if (barIcon) barIcon.className = 'fa-solid fa-play text-emerald-400 text-[10px]';
+                if (barText) barText.textContent = 'Paused';
+                if (track) track.classList.add('paused');
+                cardLabel.textContent = 'PAUSED • Snapshot Feed';
+                cardLabel.className = 'text-[11px] uppercase tracking-wider text-gold-500 font-bold';
+                cardDot.className = 'w-2.5 h-2.5 rounded-full bg-gold-500';
+                topPing.classList.add('hidden');
+                topDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-gold-500';
+            }
+        }
+
+        function simulateMarketTick() {
+            if (!isFeedLive) return;
+            lastDirections = {};
+
+            Object.keys(marketData).forEach(exKey => {
+                marketData[exKey].forEach(item => {
+                    const deltaPct = (Math.random() - 0.49) * 0.0016;
+                    const deltaVal = item.price * deltaPct;
+                    item.price = Math.max(1, item.price + deltaVal);
+                    item.change += deltaVal;
+                    const basePrice = item.price - item.change;
+                    item.pct = (item.change / basePrice) * 100;
+
+                    if (item.price > item.high) item.high = item.price;
+                    if (item.price < item.low) item.low = item.price;
+
+                    lastDirections[item.id] = deltaVal >= 0 ? 'up' : 'down';
+                });
+            });
+
+            renderTopTicker();
+            renderExchangeDashboard();
+        }
+
+        // ==========================================
+        // 3. NAVIGATION, TABS & CHART.JS SIP CALCULATOR
+        // ==========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-navy-950', 'text-white', 'shadow');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            activeBtn.classList.add('bg-navy-950', 'text-white', 'shadow');
+        }
+
+        const amountSlider = document.getElementById('sip-amount-slider');
+        const amountInput = document.getElementById('sip-amount-input');
+        const rateSlider = document.getElementById('sip-rate-slider');
+        const rateInput = document.getElementById('sip-rate-input');
+        const yearsSlider = document.getElementById('sip-years-slider');
+        const yearsInput = document.getElementById('sip-years-input');
+
+        const displayInvested = document.getElementById('display-invested');
+        const displayReturns = document.getElementById('display-returns');
+        const displayTotal = document.getElementById('display-total');
+        const displayTotalWords = document.getElementById('display-total-words');
+        const displayGainPct = document.getElementById('display-gain-pct');
+        const gainMultiplier = document.getElementById('gain-multiplier');
+
+        let sipChartInstance = null;
+
+        function formatINR(num) {
+            return '₹' + Math.round(num).toLocaleString('en-IN');
+        }
+
+        function formatWordsINR(num) {
+            if (num >= 10000000) {
+                return `(${(num / 10000000).toFixed(2)} Cr)`;
+            } else if (num >= 100000) {
+                return `(${(num / 100000).toFixed(2)} Lakhs)`;
+            }
+            return '';
+        }
+
+        function updateDoughnutChart(invested, returns) {
+            const ctx = document.getElementById('sipDoughnutChart');
+            if (!ctx || typeof Chart === 'undefined') return;
+
+            const invVal = Math.round(invested);
+            const retVal = Math.round(returns);
+
+            if (sipChartInstance) {
+                sipChartInstance.data.datasets[0].data = [invVal, retVal];
+                sipChartInstance.update();
+                return;
+            }
+
+            sipChartInstance = new Chart(ctx.getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Invested Amount', 'Est. Wealth Gain'],
+                    datasets: [{
+                        data: [invVal, retVal],
+                        backgroundColor: ['#94a3b8', '#10b981'],
+                        borderColor: '#060d1f',
+                        borderWidth: 3,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '72%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0b1530',
+                            titleColor: '#f8fafc',
+                            bodyColor: '#10b981',
+                            borderColor: 'rgba(255,255,255,0.12)',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.label}: ₹${Number(context.raw).toLocaleString('en-IN')}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function calculateSIP() {
+            const P = Math.max(500, parseFloat(amountInput.value) || 10000);
+            const annualRate = Math.max(1, parseFloat(rateInput.value) || 12.5);
+            const years = Math.max(1, parseFloat(yearsInput.value) || 15);
+
+            const n = years * 12;
+            const i = annualRate / 12 / 100;
+
+            const futureValue = P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+            const totalInvested = P * n;
+            const estReturns = Math.max(0, futureValue - totalInvested);
+
+            displayInvested.textContent = formatINR(totalInvested);
+            displayReturns.textContent = formatINR(estReturns);
+            displayTotal.textContent = formatINR(futureValue);
+            displayTotalWords.textContent = formatWordsINR(futureValue);
+
+            const gainPct = totalInvested > 0 ? Math.round((estReturns / totalInvested) * 100) : 0;
+            displayGainPct.textContent = `+${gainPct}%`;
+
+            const multiplier = totalInvested > 0 ? (futureValue / totalInvested).toFixed(1) : '1.0';
+            gainMultiplier.textContent = `${multiplier}x Corpus`;
+
+            updateDoughnutChart(totalInvested, estReturns);
+        }
+
+        function bindInputPair(slider, input) {
+            slider.addEventListener('input', () => {
+                input.value = slider.value;
+                calculateSIP();
+            });
+            input.addEventListener('input', () => {
+                slider.value = input.value;
+                calculateSIP();
+            });
+        }
+
+        bindInputPair(amountSlider, amountInput);
+        bindInputPair(rateSlider, rateInput);
+        bindInputPair(yearsSlider, yearsInput);
+
+        function applyPreset(amount, rate, years) {
+            amountSlider.value = amount;
+            amountInput.value = amount;
+            rateSlider.value = rate;
+            rateInput.value = rate;
+            yearsSlider.value = years;
+            yearsInput.value = years;
+            calculateSIP();
+        }
+
+        // General Consultation Form Handling
+        const inquiryForm = document.getElementById('inquiry-form');
+        const modal = document.getElementById('confirmation-modal');
+        const modalMessage = document.getElementById('modal-message');
+        const modalWhatsappLink = document.getElementById('modal-whatsapp-link');
+
+        inquiryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('full-name').value.trim();
+            const mobile = document.getElementById('mobile').value.trim();
+            const emailVal = document.getElementById('email-input').value.trim();
+            const goal = document.getElementById('goal').value;
+            const note = document.getElementById('message').value.trim();
+
+            document.getElementById('modal-heading').textContent = 'Consultation Request Sent';
+            modalMessage.innerHTML = `Thank you, <strong>${name}</strong>! Your inquiry regarding <strong>${goal}</strong> has been logged for <strong>AR INVESTMENT</strong> (<span class="font-mono">${CONTACT_PHONE_DISPLAY}</span> • ${CONTACT_EMAIL}). We will contact you on <strong>+91 ${mobile}</strong>.`;
+
+            const waText = encodeURIComponent(
+                `Hello AR INVESTMENT,\nName: ${name}\nMobile: ${mobile}${emailVal ? '\nEmail: ' + emailVal : ''}\nTopic: ${goal}${note ? '\nNotes: ' + note : ''}`
+            );
+            modalWhatsappLink.href = `https://wa.me/${CONTACT_PHONE_RAW}?text=${waText}`;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            inquiryForm.reset();
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Initial Render & Live Feed Interval
+        window.addEventListener('load', () => {
+            renderIpoCards();
+            renderTopTicker();
+            renderExchangeDashboard();
+            calculateSIP();
+            setInterval(simulateMarketTick, 2500);
+        });
+    </script>
+</body>
+</html>
+```
